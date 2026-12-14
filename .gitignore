@@ -1,0 +1,17 @@
+# Secrets
+.Renviron
+.env
+
+# Downloads and results (rebuilt on demand)
+cache/
+output/
+*.tif
+*.geojson
+*.rds
+*.csv
+
+# R and macOS clutter
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store

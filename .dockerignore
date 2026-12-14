@@ -1,0 +1,10 @@
+.git
+.Renviron
+.env
+cache/
+output/
+*.csv
+*.tif
+*.rds
+.DS_Store
+.Rhistory
