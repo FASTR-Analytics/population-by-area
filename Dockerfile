@@ -1,4 +1,5 @@
-# Population by area, for a Hugging Face Space (Docker SDK).
+# Population by area. Runs on Render (web service, Docker) or a Hugging Face
+# Space (Docker SDK).
 # rocker/geospatial ships R with sf, terra and the GDAL/GEOS/PROJ libraries.
 FROM rocker/geospatial:4.4.2
 
@@ -22,6 +23,7 @@ COPY --chown=1000:1000 www/ www/
 USER 1000
 EXPOSE 7860
 
-# The UN WPP key comes from the Space's secrets as WPP_API_TOKEN.
+# The UN WPP key comes from the environment as WPP_API_TOKEN (a secret on the
+# host). Render sets PORT; Hugging Face uses 7860.
 CMD ["R", "--no-save", "--no-restore", "-e", \
-     "shiny::runApp('.', host = '0.0.0.0', port = 7860, launch.browser = FALSE)"]
+     "shiny::runApp('.', host = '0.0.0.0', port = as.integer(Sys.getenv('PORT', '7860')), launch.browser = FALSE)"]

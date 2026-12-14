@@ -47,5 +47,7 @@ Rscript run_population_pipeline.R ZMB
 
 ## Hosting
 
-The Dockerfile builds the app for a Hugging Face Space. Set `WPP_API_TOKEN`
-as a secret in the Space settings.
+The Dockerfile runs on Render (web service, Docker runtime) or a Hugging Face
+Space. Set `WPP_API_TOKEN` as a secret environment variable. A large country
+with every population type needs about 1.5 GB of memory per build, so use an
+instance with 4 GB.
