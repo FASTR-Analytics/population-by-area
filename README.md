@@ -6,6 +6,8 @@ colorTo: gray
 sdk: docker
 app_port: 7860
 pinned: false
+license: other
+short_description: Sub-national population by area for FASTR.
 ---
 
 # Population by area
